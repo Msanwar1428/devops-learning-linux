@@ -29,7 +29,7 @@
 # then just ls into the specific file: ls ./(filename) to read the file
 
 # Level 6: (Bandit 5 → 6)
-# Logged in as bandit5 on port 2220: ssh -p 2220 bandit5@bandit.labs.overthewire.org
+# Logged in as bandit5 on port 2220: ssh bandit5@bandit.labs.overthewire.org -p 2220
 # Used cd inhere to go into the inhere folder
 # Used ls -l to see the files and folders in inhere
 # Used find . -type f -size 1033c ! -executable to search for the file
@@ -39,11 +39,39 @@
 # Used cat "path from find" to read the file and get the password for bandit6
 
 # Level 7 (Bandit 6 → 7)
-# Logged in as bandit6 on port 2220: ssh -p 2220 bandit6@bandit.labs.overthewire.org
+# Logged in as bandit6 on port 2220: ssh bandit6@bandit.labs.overthewire.org -p 2220
 # Searched for the file: find / -type f -size 33c -user bandit7 -group bandit6 2>/dev/null
 # The / starts the search at the root of the filesystem
 # The -type f matches regular files, and -size 33c matches exactly 33 bytes
 # The -user bandit7 checks the file's owner, and -group bandit6 checks its group
 # The 2>/dev/null hides error messages such as Permission denied while keeping matching paths visible
 # Used cat "path from find" to read the matching file and get the password for bandit7
+
+# Level 8 (Bandit 7 → 8)
+# Logged in as bandit7 on port 2220: ssh bandit7@bandit.labs.overthewire.org -p 2220
+# Used grep "millionth" data.txt to find the line containing the word millionth
+# The password for bandit8 was next to millionth on that line
+
+# Level 9 (Bandit 8 → 9)
+# Logged in as bandit8 on port 2220: ssh bandit8@bandit.labs.overthewire.org -p 2220
+# Used sort data.txt | uniq -u to find the line that appeared exactly once
+# Used sort to put identical lines next to each other
+# Used the pipe | to pass the sorted lines into uniq
+# Used -u to skip repeated lines completely and print only lines that appeared once
+# The line printed was the password for bandit9
+
+# Level 10 (Bandit 9 → 10)
+# Logged in as bandit9 on port 2220: ssh -p 2220 bandit9@bandit.labs.overthewire.org
+# The clue said the password was in data.txt, after several = signs
+# Used strings data.txt | grep '==' to narrow down the output
+#
+# strings data.txt extracts readable sequences of characters from the file
+# The pipe | passes that output directly to grep
+# grep '==' prints only lines that contain at least two consecutive = signs
+# The single quotes tell the shell to pass == to grep as one argument
+# A line with more than two = signs also matches because it contains ==
+#
+# Found the password for bandit10 after the = signs on one of the matching lines
+
+
 
