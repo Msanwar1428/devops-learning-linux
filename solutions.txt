@@ -28,3 +28,13 @@
 # used file ./(filename) to see what kind of data is in each file until the one with the ASCII was found
 # then just ls into the specific file: ls ./(filename) to read the file
 
+# Level 6: (Bandit 5 → 6)
+# Logged in as bandit5 on port 2220: ssh -p 2220 bandit5@bandit.labs.overthewire.org
+# Used cd inhere to go into the inhere folder
+# Used ls -l to see the files and folders in inhere
+# Used find . -type f -size 1033c ! -executable to search for the file
+# The . starts the search in the current folder, and -type f looks for regular files
+# The -size 1033c matches exactly 1,033 bytes, and ! -executable filters out files I can execute
+# Used file "path from find" to check that the file contained ASCII text
+# Used cat "path from find" to read the file and get the password for bandit6
+
