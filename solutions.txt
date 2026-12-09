@@ -38,3 +38,12 @@
 # Used file "path from find" to check that the file contained ASCII text
 # Used cat "path from find" to read the file and get the password for bandit6
 
+# Level 7 (Bandit 6 → 7)
+# Logged in as bandit6 on port 2220: ssh -p 2220 bandit6@bandit.labs.overthewire.org
+# Searched for the file: find / -type f -size 33c -user bandit7 -group bandit6 2>/dev/null
+# The / starts the search at the root of the filesystem
+# The -type f matches regular files, and -size 33c matches exactly 33 bytes
+# The -user bandit7 checks the file's owner, and -group bandit6 checks its group
+# The 2>/dev/null hides error messages such as Permission denied while keeping matching paths visible
+# Used cat "path from find" to read the matching file and get the password for bandit7
+
