@@ -1,22 +1,30 @@
 # OverTheWire: Bandit Levels 1 to 20
 
 # Level 1:
-# logged in on port 2220 via the command: ssh bandit0@bandit.labs.overthewire.org -p 2220
+# logged in on port 2220 via the command: ssh bandit1@bandit.labs.overthewire.org -p 2220
 # used ls to list all files and read the readme file using the cat command
 # used password saved in the readme file to go into the next level.
 
 # Level 2:
-# logged in on port 2220 via the command: ssh bandit1@bandit.labs.overthewire.org -p 2220
+# logged in on port 2220 via the command: ssh bandit2@bandit.labs.overthewire.org -p 2220
 # used ls to list the filename
 # used the following command for the password: cat ./- (This command reads whatever is in the current directory)
 
 # Level 3:
-# logged in on port 2220 via the command: ssh bandit2@bandit.labs.overthewire.org -p 2220
+# logged in on port 2220 via the command: ssh bandit3@bandit.labs.overthewire.org -p 2220
 # used ls to list the filename
 # used the following command for the password: cat "./--spaces in this filename--" (This command reads whatever is in the current directory and because the file name starts with a dash and there the quotation marks are used to pass the file name as an argument to cat)
 
 # Level 4:
-# logged in on port 2220 via the command: ssh bandit3@bandit.labs.overthewire.org -p 2220
+# logged in on port 2220 via the command: ssh bandit4@bandit.labs.overthewire.org -p 2220
 # used cd to go into the inhere file
 # used ls -a to list all filenames
 # used cat "" to read file for password
+
+# Level 5:
+# logged in on port 2220 via the command: ssh bandit5@bandit.labs.overthewire.org -p 2220
+# used cd to go into the inhere file
+# used ls -a to list all filenames
+# used file ./(filename) to see what kind of data is in each file until the one with the ASCII was found
+# then just ls into the specific file: ls ./(filename) to read the file
+
