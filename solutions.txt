@@ -1,4 +1,13 @@
 # OverTheWire: Bandit Levels 1 to 20
 
 # Level 1:
+# logged in on port 2220 via the command: ssh bandit0@bandit.labs.overthewire.org -p 2220
+# used ls to list all files and read the readme file using the cat command
+# used password saved in the readme file to go into the next level.
+
+# Level 2:
+# logged in on port 2220 via the command: ssh bandit1@bandit.labs.overthewire.org -p 2220
+# used ls to list the filename
+# used the following command for the password: cat ./- (This command reads whatever is in the current directory)
+
 
