@@ -73,5 +73,18 @@
 #
 # Found the password for bandit10 after the = signs on one of the matching lines
 
+# Level 11 (Bandit 10 → 11)
+# Logged in as bandit10 on port 2220: ssh bandit10@bandit.labs.overthewire.org -p 2220
+# The clue said the password was inside data.txt, which contained Base64-encoded text
+# Base64 represents data using printable characters. It is a form of encoding
+# Used base64 -d data.txt to decode the file
+#
+# base64 is the command
+# -d is short for --decode and converts Base64 text back to its original form
+# data.txt is the input file
+#
+# Running base64 data.txt without -d would encode the contents again
+# The command printed the decoded text in the terminal and left data.txt unchanged
+# The decoded text contained the password for bandit11
 
 
