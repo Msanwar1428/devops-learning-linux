@@ -87,4 +87,69 @@
 # The command printed the decoded text in the terminal and left data.txt unchanged
 # The decoded text contained the password for bandit11
 
+# Level 12 (Bandit 11 → 12)
+# Logged in as bandit11: ssh -p 2220 bandit11@bandit.labs.overthewire.org
+# The text in data.txt was scrambled using ROT13, which shifts letters forward 13 places
+# Used cat data.txt | tr 'A-Z''a-z' 'N-Z''A-M''n-z''a-m' to decode it
+#
+# cat data.txt reads the file, and the pipe | sends its contents to tr
+# Bash joins quoted pieces that touch, so tr receives two sets: A-Za-z and N-ZA-Mn-za-m
+# tr replaces each character in the first set with the character in the same position in the second
+# A becomes N and a becomes n. The alphabet wraps around, so N becomes A and n becomes a
+# Digits, spaces and punctuation stay the same
+# Applying ROT13 again restores the original text because 13 + 13 = 26, one full trip through the alphabet
+# The decoded output contained the password for bandit12
+
+# Level 13 (Bandit 12 → 13)
+# Goal: Unpack data.txt one layer at a time to find the bandit13 password.
+#
+# 1. Set up a temporary folder
+# Logged in as bandit12: ssh -p 2220 bandit12@bandit.labs.overthewire.org
+# Ran mktemp -d to create a temporary folder. It printed the folder's path.
+# Used cp ~/data.txt <folder-path>/ to copy data.txt into it.
+# Used cd <folder-path> to enter it. Replace <folder-path> with the printed path.
+#
+# 2. Turn the hex dump back into a file
+# xxd -r data.txt layer
+# A hex dump shows a file's bytes as text. xxd -r turns that text back into bytes.
+# -r means reverse. data.txt is the input, and layer is the output name I chose.
+# xxd accepts an output filename directly, so this command needs no >.
+# Ran file layer to find out what kind of file I had created.
+#
+# 3. Unpack the first three compression layers
+# gzip -dc layer > unpacked
+# file unpacked
+# bzip2 -dc unpacked > unpacked2
+# file unpacked2
+# gzip -dc unpacked2 > unpacked3
+# file unpacked3
+#
+# -d means decompress. -c sends the result to standard output.
+# The shell uses > to save that output in the file named on the right.
+# Each file command checks the new file so I know which tool to use next.
+#
+# 4. Open the first tar archive
+# tar -xvf unpacked3
+# file data5.bin
+# A tar archive bundles files together. POSIX describes a standard format.
+# -x extracts, -v shows the extracted filename, and -f takes the archive name.
+# tar saves the extracted file under its stored name, so this command needs no >.
+#
+# 5. Unpack the remaining layers
+# bzip2 -dc data5.bin > unpacked4
+# file unpacked4
+# tar -xvf unpacked4
+# file data6.bin
+# tar -xvf data6.bin
+# file data8.bin
+#
+# After tar extracts a file, check the filename it prints.
+# Checking the old archive again gives the same result because it's still there.
+#
+# 6. Read the password
+# gzip -dc data8.bin > final.txt
+# cat final.txt
+# The last gzip step produced plain text. cat displayed the bandit13 password.
+
+
 
